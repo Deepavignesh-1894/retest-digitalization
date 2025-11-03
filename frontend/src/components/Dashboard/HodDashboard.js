@@ -256,6 +256,7 @@ const HodDashboard = () => {
                   <th>Level</th>
                   <th>Status</th>
                   <th>Created</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -268,6 +269,35 @@ const HodDashboard = () => {
                     <td>{request.levelOfApproval}/4</td>
                     <td>{request.status}</td>
                     <td>{new Date(request.createdAt).toLocaleDateString()}</td>
+                    <td>
+                      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        <button
+                          className="btn-sm btn-view"
+                          onClick={() => viewDocument(request)}
+                          title="View Document"
+                        >
+                          📄 View Doc
+                        </button>
+                        {canApprove(request) && (
+                          <>
+                            <button
+                              className="btn-sm btn-approve"
+                              onClick={() => openModal(request, 'approve')}
+                              disabled={loading}
+                            >
+                              ✓ Approve
+                            </button>
+                            <button
+                              className="btn-sm btn-reject"
+                              onClick={() => openModal(request, 'reject')}
+                              disabled={loading}
+                            >
+                              ✗ Reject
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>
